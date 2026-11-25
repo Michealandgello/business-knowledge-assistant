@@ -28,15 +28,15 @@ while True:
         print("Goodbye!")
         break
 
-    # Adds the user's message to conversation history (dictionary)
-    messages.append({"role": "user",
-                    "content": user_input
-                })
+    # Pending because should only add to conversation history if succesful
+    pending_messages = messages + [
+        {"role": "user", "content": user_input}
+    ]
 
     # Qwen Payload for the chat completion request
     payload = {
         "model": "qwen3.5:4b",
-        "messages": messages, # Messages include conversation history for context
+        "messages": pending_messages, # Messages include conversation history for context
         "stream": False # Ollama API streams by default. We want full response, not sent back in chunks
     }
 
@@ -55,14 +55,18 @@ while True:
         result = response.json()
         ai_response = result["message"]["content"]
 
-        # Add the AI's response to conversation history as well
-        messages.append({
-            "role": "assistant", 
-            "content": ai_response})
+        # Checks for empty string responses
+        if not ai_response.strip(): # .strip removes whitespace to become "if response blank, do this"
+            print("Warning: The model returned an empty response.")
+            continue
+
+        # Messages variable only changed if successful for unexpected errors
+        messages = pending_messages + [
+            {"role": "assistant", "content": ai_response}
+        ]
 
         print(f"\nQwen: {ai_response}\n")
 
     # Raised error
     except requests.exceptions.RequestException as e:
-        messages.pop() # Gets rid of the user message that fails. May remove.
         print(f"\nRequest error: {e}\n")
