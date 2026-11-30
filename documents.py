@@ -5,11 +5,11 @@ or mess is less the model has to read. No PDF, better to find one online... was 
 '''
 import logging # More fitting for file status as it is parsed
 import re # regex text navigation (like database searching)
-from pathlib import Path
+from pathlib import Path # Handling filesystem paths
 
 logger = logging.getLogger(__name__)
 
-# Finds the knowledge directory, where the files are
+# Goes to path of documents.py, then parent folder, then knowledge
 knowledge_dir = Path(__file__).parent / "knowledge"
 
 supported_extensions = {".txt", ".md"}
@@ -204,6 +204,7 @@ def process_documents(chunk_size=default_chunk_size, overlap=default_overlap):
 
 if __name__ == "__main__":
 
+    # Need to set logger up in order to work
     logging.basicConfig(level=logging.INFO)
 
     chunks = process_documents()
@@ -212,7 +213,7 @@ if __name__ == "__main__":
     print(f"Total chunks created: {len(chunks)}")
 
     for chunk in chunks:
-
-        print("\n" + "=" * 60)
-        print(f"ID: {chunk['id']}")
-        print(f"Content: {chunk['text']}")
+        
+        print("\n" + "=" * 60) # Sectioning off
+        print(f"ID: {chunk['id']}") # Naming the chunk
+        print(f"Content: {chunk['text']}") # Print chunk

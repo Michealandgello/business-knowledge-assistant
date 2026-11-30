@@ -41,7 +41,7 @@ while True:
     }
 
     try:
-        # Sends the request to Ollama's API endpoint
+        # HTTP request to Ollama's API endpoint
         response = requests.post(
             url, 
             json=payload, # jsons are essentially dictionary and lists btw

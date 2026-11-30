@@ -43,11 +43,11 @@ AI assistant that uses information from business documents and can answer questi
 
 \- \[x] Successfully run Qwen 3.5 4B using CUDA
 
-\- \[ ] Connect Python to the Ollama API
+\- \[x] Connect Python to the Ollama API
 
-\- \[ ] Implement document processing
+\- \[x] Implement document processing
 
-\- \[ ] Implement vector embeddings
+\- \[x] Implement vector embeddings
 
 \- \[ ] Implement RAG
 
