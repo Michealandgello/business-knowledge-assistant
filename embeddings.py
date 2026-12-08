@@ -1,10 +1,11 @@
-import sys
+import sys # For exits
 import requests # Using Ollama API so need requests to communicate
 from documents import process_documents # Using the function for chunking
-# 
+# Embedding mathematical meaning into chunks using nomic-embed-text
 
-# Model was trained with question("search_query") and answer("search_document") pairs
-document_prefix = "search_document: " # Questions started with ("search_query")
+# Nomic was trained with question("search_query") and answer("search_document") pairs
+document_prefix = "search_document: " # Stored text gets ("search_document: ")
+query_prefix = "search_query: " # User questions start with ("search_query: ")
 
 # Embed_url to access nomic embed model through Ollama API
 embed_url = "http://localhost:11434/api/embed"
@@ -12,11 +13,12 @@ embed_url = "http://localhost:11434/api/embed"
 embed_model = "nomic-embed-text" # A list of vectors that represent its meaning 
 timeout_seconds = 180
 
-# Chunks per request as to not overload the model
+# Chunks per request. Middle ground: Too small= many requests Too big= Overwhelm model
 batch_requests = 32
 
 # Send chunks to Ollama and return one embedding per text 
 def embed_texts(texts, batch_size=batch_requests):
+    
     embeddings = []
 
     # From 0 to the end of the text. Index iterates by batch_size
@@ -36,7 +38,7 @@ def embed_texts(texts, batch_size=batch_requests):
         # List of 768 floats (nomic length is 768) for each string/chunk sent
         batch_embeddings = response.json()["embeddings"] 
 
-        # Do embed numbers match batch numbers (did batch drop)?
+        # Do embed numbers match batch numbers? Zip silently drops if lists uneven
         if len(batch_embeddings) != len(batch):
             raise ValueError( # Won't return embeddings if mismatched
                 f"Sent {len(batch)} texts but received {len(batch_embeddings)} embeddings."
@@ -60,6 +62,7 @@ def embed_chunks(chunks):
     ]
 
 def main():
+    # Load documents then chunk them
     try:
         chunks = process_documents()
     except FileNotFoundError as error:
@@ -69,7 +72,8 @@ def main():
     if not chunks:
         print("No chunks to embed or empty folder") # Knowledge folder could be empty
         sys.exit(1)
-
+    
+    # Extract then embed text. Attach each vector to its chunk
     try:
         embedded_chunks = embed_chunks(chunks)
 

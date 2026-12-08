@@ -194,10 +194,10 @@ def process_documents(chunk_size=default_chunk_size, overlap=default_overlap):
             
             # Always unique id. Important for future vector searching
             all_chunks.append({
-                "id": f"{document['source']}::{index}",
-                "source": document["source"],
-                "chunk_id": index,
-                "text": chunk
+                "id": f"{document['source']}::{index}", # source & chunk_id
+                "source": document["source"], # Filename (and path if subfolder)
+                "chunk_id": index, # How many chunks into document is this
+                "text": chunk # The actual text
             })
 
     return all_chunks
