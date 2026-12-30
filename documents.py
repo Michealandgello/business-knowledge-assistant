@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 knowledge_dir = Path(__file__).parent / "knowledge"
 
 supported_extensions = {".txt", ".md"}
-default_chunk_size = 800
+default_chunk_size = 400
 default_overlap = 120
 
 # Matches sentence enders and any [\"')\] after them and space after that
